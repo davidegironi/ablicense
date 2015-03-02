@@ -123,7 +123,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="App.config" />
-    <None Include="packages.config" />
     <None Include="Properties\DataSources\AB.License.Manager.Objects.View.VLicense.datasource" />
     <None Include="Properties\DataSources\AB.License.Manager.Objects.View.VLicenseMeta.datasource" />
     <None Include="Properties\DataSources\AB.License.Objects.XMLLicense.datasource" />
@@ -155,6 +154,7 @@
       <Name>ABLicense</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y</PostBuildEvent>

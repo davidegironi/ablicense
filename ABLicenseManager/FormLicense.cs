@@ -39,7 +39,7 @@ namespace AB.License.Manager
 
             Initialize(Program.uighfApplication);
 
-            if (!File.Exists(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile))
+            if (System.Reflection.Assembly.GetEntryAssembly().GetType("AB.StopLoading.ABStopLoading") != null)
                 return;
 
             licenseFolder = ConfigurationManager.AppSettings["licenseFolder"];

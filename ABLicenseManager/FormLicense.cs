@@ -5,9 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.License.Helpers;
+using AB.License.Manager.Objects.View;
+using AB.License.Objects;
+using AB.UI.GHF;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Drawing;
@@ -16,11 +20,6 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
-using AB.Data.Model.Helpers;
-using AB.License.Helpers;
-using AB.License.Manager.Objects.View;
-using AB.License.Objects;
-using AB.UI.GHF;
 
 namespace AB.License.Manager
 {
@@ -78,8 +77,8 @@ namespace AB.License.Manager
                 PanelActions = panel_tabHome_actions,
                 PanelUpdates = panel_tabHome_updates,
 
-                BindingSourceList = vLicenseBindingSource,
-                GetDataSourceList = GetDataSource_main,
+                ParentBindingSourceList = vLicenseBindingSource,
+                GetParentDataSourceList = GetDataSource_main,
 
                 BindingSourceEdit = xMLLicenseBindingSource,
                 GetDataSourceEdit = GetDataSourceEdit_tabHome,
@@ -131,7 +130,7 @@ namespace AB.License.Manager
             TabElements.Add(tabElement_tabHome);
             TabElements.Add(tabElement_tabMeta);
         }
-        
+
         private void FormLicense_Load(object sender, EventArgs e)
         {
             ReloadView();
@@ -145,7 +144,7 @@ namespace AB.License.Manager
             foreach (string fileName in fileEntries)
             {
                 XMLLicense license = ABLicense.LoadLicense(fileName, false);
-                if(license != null)
+                if (license != null)
                 {
                     vLicense = vLicense.Concat(new VLicense[] { new VLicense() {
                         Filename = Path.GetFileName(fileName),
@@ -239,7 +238,7 @@ namespace AB.License.Manager
         {
             SetFilter();
         }
-        
+
         #endregion
 
 
@@ -261,7 +260,7 @@ namespace AB.License.Manager
                     if (ABLicense.HasLicenseSignature(fullFilename))
                     {
                         signedCheckBox.Checked = true;
-                        if(ABLicense.VerifySignature(fullFilename))
+                        if (ABLicense.VerifySignature(fullFilename))
                             validSignCheckBox.Checked = true;
                     }
                 }
@@ -292,7 +291,7 @@ namespace AB.License.Manager
                 validSignCheckBox.Enabled = false;
             }
         }
-        
+
         private void Add_tabHome(object item)
         {
             string fullFilename = FindRandomFileName(licenseFolder, "License-", "xml");
@@ -407,7 +406,7 @@ namespace AB.License.Manager
                                 MessageBox.Show("Can not write the license file.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }
-                    }                    
+                    }
                 }
             }
         }
@@ -482,7 +481,7 @@ namespace AB.License.Manager
             {
                 MessageBox.Show("Key can not be null.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else if (license.Meta.Where(r => r.Key == ((XMLLicenseMeta)item).Key).Count() > 0 )
+            else if (license.Meta.Where(r => r.Key == ((XMLLicenseMeta)item).Key).Count() > 0)
             {
                 MessageBox.Show("Key already inserted, no duplicate key allowed.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -553,7 +552,7 @@ namespace AB.License.Manager
         private bool SaveAndSign(string filename, XMLLicense license)
         {
             license.ExpirationDate = String.Format("{0:yyyy/MM/dd}", expirationDateDateTimePicker.Value);
-            if(license.Meta == null)
+            if (license.Meta == null)
                 license.Meta = new XMLLicenseMeta[] { };
             return ABLicense.WriteLicense(license, filename, privateKey);
         }
@@ -594,6 +593,6 @@ namespace AB.License.Manager
             return filename;
         }
 
-                
+
     }
 }

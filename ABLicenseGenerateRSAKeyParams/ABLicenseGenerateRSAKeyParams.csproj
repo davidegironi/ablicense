@@ -54,12 +54,6 @@
     </None>
     <None Include="app.config" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\ABLicense\ABLicense.csproj">
-      <Project>{7df2b021-66be-4922-b670-db6ace05d1bc}</Project>
-      <Name>ABLicense</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

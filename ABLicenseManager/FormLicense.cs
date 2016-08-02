@@ -20,6 +20,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
+using Zuby.ADGV;
 
 namespace AB.License.Manager
 {
@@ -50,12 +51,9 @@ namespace AB.License.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vLicenseBindingSource.Sort = "Product";
-            vLicenseMetaBindingSource.Sort = "Key";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vLicenseBindingSource;
@@ -133,11 +131,23 @@ namespace AB.License.Manager
 
         private void FormLicense_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[3]);
+            IsBindingSourceLoading = false;
+
             ReloadView();
         }
 
         private object GetDataSource_main()
         {
+            //set sub sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_tabMeta_main.CleanFilterAndSort();
+            advancedDataGridView_tabMeta_main.SortASC(advancedDataGridView_tabMeta_main.Columns[0]);
+            IsBindingSourceLoading = false;
+
             IEnumerable<VLicense> vLicense = Enumerable.Empty<VLicense>();
 
             string[] fileEntries = Directory.GetFiles(licenseFolder);
@@ -164,6 +174,26 @@ namespace AB.License.Manager
             return ABDataTableUtils.ToDataTable<VLicense>(vLicense);
         }
 
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vLicenseBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vLicenseBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
         private void vLicenseBindingSource_CurrentChanged(object sender, EventArgs e)
         {
             signedCheckBox.Checked = false;
@@ -172,11 +202,11 @@ namespace AB.License.Manager
 
         private void dataGridView_main_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (dataGridView_main.Columns[e.ColumnIndex].Name == "expirationDateDataGridViewTextBoxColumn")
+            if (advancedDataGridView_main.Columns[e.ColumnIndex].Name == "expirationDateDataGridViewTextBoxColumn")
             {
-                if (!String.IsNullOrEmpty(dataGridView_main.Rows[e.RowIndex].Cells["expirationDateDataGridViewTextBoxColumn"].Value.ToString()))
+                if (!String.IsNullOrEmpty(advancedDataGridView_main.Rows[e.RowIndex].Cells["expirationDateDataGridViewTextBoxColumn"].Value.ToString()))
                 {
-                    DateTime expirationDate = (DateTime)dataGridView_main.Rows[e.RowIndex].Cells["expirationDateDataGridViewTextBoxColumn"].Value;
+                    DateTime expirationDate = (DateTime)advancedDataGridView_main.Rows[e.RowIndex].Cells["expirationDateDataGridViewTextBoxColumn"].Value;
                     if ((expirationDate - DateTime.Now).Days < 60 && (expirationDate - DateTime.Now).Days > 0)
                     {
                         e.CellStyle.BackColor = Color.DarkOrange;
@@ -189,59 +219,7 @@ namespace AB.License.Manager
             }
         }
 
-        #region filters
-
-        private void UnsetFilter()
-        {
-            IsBindingSourceLoading = true;
-            textBox_filter_product.Text = "";
-            textBox_filter_owner.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_product.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "Product LIKE '%" + textBox_filter_product.Text + "%'";
-                    }
-                    catch { }
-                }
-                if (textBox_filter_owner.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "Owner LIKE '%" + textBox_filter_owner.Text + "%'";
-                }
-                vLicenseBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-
-        private void textBox_filter_product_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_owner_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
-
+        
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
@@ -415,6 +393,26 @@ namespace AB.License.Manager
 
 
         #region tabMeta
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabMeta_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vLicenseMetaBindingSource.Filter = advancedDataGridView_tabMeta_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabMeta_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vLicenseMetaBindingSource.Sort = advancedDataGridView_tabMeta_main.SortString;
+        }
 
         private object GetDataSourceList_tabMeta()
         {

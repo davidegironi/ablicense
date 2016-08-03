@@ -42,6 +42,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLicense));
             this.panel_filters = new System.Windows.Forms.Panel();
+            this.button_filters_reload = new System.Windows.Forms.Button();
             this.panel_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
             this.filenameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -92,6 +93,7 @@
             expirationDateLabel = new System.Windows.Forms.Label();
             keyLabel = new System.Windows.Forms.Label();
             valueLabel = new System.Windows.Forms.Label();
+            this.panel_filters.SuspendLayout();
             this.panel_list.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vLicenseBindingSource)).BeginInit();
@@ -167,11 +169,22 @@
             // 
             // panel_filters
             // 
+            this.panel_filters.Controls.Add(this.button_filters_reload);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
             this.panel_filters.Size = new System.Drawing.Size(459, 40);
             this.panel_filters.TabIndex = 0;
+            // 
+            // button_filters_reload
+            // 
+            this.button_filters_reload.Location = new System.Drawing.Point(12, 11);
+            this.button_filters_reload.Name = "button_filters_reload";
+            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
+            this.button_filters_reload.TabIndex = 2;
+            this.button_filters_reload.Text = "Reload";
+            this.button_filters_reload.UseVisualStyleBackColor = true;
+            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
             // 
             // panel_list
             // 
@@ -653,6 +666,7 @@
             this.Name = "FormLicense";
             this.Text = "Licenses";
             this.Load += new System.EventHandler(this.FormLicense_Load);
+            this.panel_filters.ResumeLayout(false);
             this.panel_list.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vLicenseBindingSource)).EndInit();
@@ -723,5 +737,6 @@
         private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_tabMeta_main;
         private System.Windows.Forms.DataGridViewTextBoxColumn keyDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn valueDataGridViewTextBoxColumn;
+        private System.Windows.Forms.Button button_filters_reload;
     }
 }

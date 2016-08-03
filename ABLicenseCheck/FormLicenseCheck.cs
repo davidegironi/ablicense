@@ -5,11 +5,11 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.License.Objects;
+using AB.UI.GHF;
 using System;
 using System.IO;
 using System.Windows.Forms;
-using AB.License.Objects;
-using AB.UI.GHF;
 
 namespace AB.License.Check
 {

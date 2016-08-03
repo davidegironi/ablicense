@@ -23,7 +23,7 @@ namespace ABLicenseGenerateRSAKeyParams
             string returnValue = System.Convert.ToBase64String(toEncodeAsBytes);
             return returnValue;
         }
- 
+
         /// <summary>
         /// Decode from Base64
         /// </summary>

@@ -5,8 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.License.Helpers;
+using System;
 
 namespace AB.License.Check
 {

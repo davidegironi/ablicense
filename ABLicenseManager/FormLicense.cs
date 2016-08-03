@@ -174,24 +174,19 @@ namespace AB.License.Manager
             return ABDataTableUtils.ToDataTable<VLicense>(vLicense);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vLicenseBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vLicenseBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
         }
 
         private void vLicenseBindingSource_CurrentChanged(object sender, EventArgs e)
@@ -219,7 +214,7 @@ namespace AB.License.Manager
             }
         }
 
-        
+
         #region tabHome
 
         private object GetDataSourceEdit_tabHome()
@@ -394,21 +389,11 @@ namespace AB.License.Manager
 
         #region tabMeta
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabMeta_main_FilterStringChanged(object sender, EventArgs e)
         {
             vLicenseMetaBindingSource.Filter = advancedDataGridView_tabMeta_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabMeta_main_SortStringChanged(object sender, EventArgs e)
         {
             vLicenseMetaBindingSource.Sort = advancedDataGridView_tabMeta_main.SortString;
@@ -524,6 +509,7 @@ namespace AB.License.Manager
 
         #endregion
 
+
         private string GetCurrentLicenseFilename()
         {
             string ret = "";
@@ -590,7 +576,6 @@ namespace AB.License.Manager
             } while (File.Exists(filename) || tries < 100);
             return filename;
         }
-
 
     }
 }

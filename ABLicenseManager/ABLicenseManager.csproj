@@ -114,7 +114,7 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="Objects\View\Copy of VLicenseMeta.cs" />
+    <Compile Include="Objects\View\VLicenseMeta.cs" />
     <Compile Include="Objects\View\VLicense.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

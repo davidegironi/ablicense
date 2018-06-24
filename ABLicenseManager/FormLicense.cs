@@ -174,16 +174,6 @@ namespace AB.License.Manager
             return ABDataTableUtils.ToDataTable<VLicense>(vLicense);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vLicenseBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vLicenseBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_filters_reload_Click(object sender, EventArgs e)
         {
             ReloadView();
@@ -388,16 +378,6 @@ namespace AB.License.Manager
 
 
         #region tabMeta
-
-        private void advancedDataGridView_tabMeta_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vLicenseMetaBindingSource.Filter = advancedDataGridView_tabMeta_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabMeta_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vLicenseMetaBindingSource.Sort = advancedDataGridView_tabMeta_main.SortString;
-        }
 
         private object GetDataSourceList_tabMeta()
         {

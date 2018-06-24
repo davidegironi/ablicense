@@ -228,8 +228,6 @@
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_main.Size = new System.Drawing.Size(459, 472);
             this.advancedDataGridView_main.TabIndex = 10;
-            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
-            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // filenameDataGridViewTextBoxColumn
             // 
@@ -626,8 +624,6 @@
             this.advancedDataGridView_tabMeta_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabMeta_main.Size = new System.Drawing.Size(392, 150);
             this.advancedDataGridView_tabMeta_main.TabIndex = 11;
-            this.advancedDataGridView_tabMeta_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabMeta_main_SortStringChanged);
-            this.advancedDataGridView_tabMeta_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabMeta_main_FilterStringChanged);
             // 
             // keyDataGridViewTextBoxColumn
             // 

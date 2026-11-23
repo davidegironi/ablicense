@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <RootNamespace>AB.License.GenerateRSAKeyParams</RootNamespace>
     <OutputType>Exe</OutputType>
     <Version>1.2.30305.0</Version>

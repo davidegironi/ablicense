@@ -6,18 +6,15 @@
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.2.30305.0</Version>
-    <AssemblyVersion>1.2.30305.0</AssemblyVersion>
-    <FileVersion>1.2.30305.0</FileVersion>
+    <Version>1.2.32324.0</Version>
+    <AssemblyVersion>1.2.32324.0</AssemblyVersion>
+    <FileVersion>1.2.32324.0</FileVersion>
     <Title>License Manager</Title>
     <Product>License Manager</Product>
     <Authors>Davide Gironi</Authors>
     <Company>AvioBrain</Company>
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
     <ApplicationIcon>Resources\Images\ico_licgui.ico</ApplicationIcon>
-    <PostBuildEvent>
-      for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y
-    </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">

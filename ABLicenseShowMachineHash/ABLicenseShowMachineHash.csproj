@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472;net8.0</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.License.Check</RootNamespace>
     <OutputType>Exe</OutputType>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.30305.0</Version>
-    <AssemblyVersion>1.2.30305.0</AssemblyVersion>
-    <FileVersion>1.2.30305.0</FileVersion>
+    <Version>1.2.32324.0</Version>
+    <AssemblyVersion>1.2.32324.0</AssemblyVersion>
+    <FileVersion>1.2.32324.0</FileVersion>
     <Title>Show Machine Hash for License</Title>
     <Product>Show Machine Hash for License</Product>
     <Authors>Davide Gironi</Authors>

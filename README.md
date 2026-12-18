@@ -1,7 +1,7 @@
 About
 ===
 
-**ABLicense** is a module that helps managing license in .NET projects.
+**ABLicense** provides Windows tools to create, inspect, and validate application licenses.
 
 ## Development
 

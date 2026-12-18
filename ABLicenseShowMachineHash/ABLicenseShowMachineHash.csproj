@@ -4,9 +4,9 @@
     <RootNamespace>AB.License.Check</RootNamespace>
     <OutputType>Exe</OutputType>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.32324.0</Version>
-    <AssemblyVersion>1.2.32324.0</AssemblyVersion>
-    <FileVersion>1.2.32324.0</FileVersion>
+    <Version>1.2.32418.0</Version>
+    <AssemblyVersion>1.2.32418.0</AssemblyVersion>
+    <FileVersion>1.2.32418.0</FileVersion>
     <Title>Show Machine Hash for License</Title>
     <Product>Show Machine Hash for License</Product>
     <Authors>Davide Gironi</Authors>
@@ -14,7 +14,7 @@
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.License" Version="1.2.32306.1" />
+    <PackageReference Include="AvioBrain.License" Version="1.2.32417.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Data.DataSetExtensions" />

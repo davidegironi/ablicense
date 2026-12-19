@@ -14,7 +14,7 @@
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.License" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.License" Version="1.2.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Data.DataSetExtensions" />

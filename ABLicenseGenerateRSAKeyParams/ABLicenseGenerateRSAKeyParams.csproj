@@ -3,9 +3,9 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.License.GenerateRSAKeyParams</RootNamespace>
     <OutputType>Exe</OutputType>
-    <Version>1.2.32422.1</Version>
-    <AssemblyVersion>1.2.32422.1</AssemblyVersion>
-    <FileVersion>1.2.32422.1</FileVersion>
+    <Version>1.2.32423.1</Version>
+    <AssemblyVersion>1.2.32423.1</AssemblyVersion>
+    <FileVersion>1.2.32423.1</FileVersion>
     <Title>Generate RSA Keys for License</Title>
     <Product>Generate RSA Keys for License</Product>
     <Authors>Davide Gironi</Authors>
